@@ -99,7 +99,10 @@
       '</div>' +
       (p.prototype ? '<p class="proto"><a class="btn" href="' + esc(p.prototype) + '" target="_blank" rel="noopener">Try the working prototype &rsaquo;</a></p>' : '') +
       (pairs ? '<div class="pairs">' + pairs + '</div>' : '') +
-      (p.study ? studyHtml(p) : (rest.length || !pairs ? '<div class="gallery' + (p.layout === "pairs-wide" ? ' two' : '') + '">' + gallery + '</div>' : '')) +
+      (p.study ? studyHtml(p) : (p.feature ? '<section class="feature"><p class="slug"><b>&#9733;</b> ' + esc(p.feature.kicker || "Spotlight") + '</p><h2>' + esc(p.feature.title) + '</h2><p class="feature-text">' + esc(p.feature.text) + '</p>' +
+        p.feature.images.map(function (f) { return '<figure>' + art(p, f, p.feature.title) + '</figure>'; }).join("") + '</section>' : '') +
+      (p.galleryTitle && rest.length ? '<h2 class="gallery-title">' + esc(p.galleryTitle) + '</h2>' : '') +
+      (rest.length || !pairs ? '<div class="gallery' + (p.layout === "pairs-wide" || p.layout === "two" ? ' two' : '') + '">' + gallery + '</div>' : '')) +
       '<nav class="next" aria-label="More projects">' +
         '<a href="#' + esc(prev.slug) + '"><span>Previous</span><b>' + esc(prev.title) + '</b></a>' +
         '<a href="#' + esc(next.slug) + '"><span>Next</span><b>' + esc(next.title) + '</b></a>' +

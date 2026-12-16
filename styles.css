@@ -212,3 +212,11 @@ p { margin: 0; }
 .g-note { background: var(--panel); border-top: 3px solid var(--accent); padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 16px; min-width: 0; }
 .g-note h2 { font: 900 clamp(2rem, 4vw, 3.2rem)/.92 var(--display); text-transform: uppercase; }
 .g-note p { color: var(--soft); font-size: 1.05rem; max-width: 32em; }
+
+/* Spotlight section inside a project (e.g. the Seasons basketball feature) */
+.feature { margin: 0 0 clamp(56px, 8vw, 96px); padding: clamp(24px, 4vw, 48px); background: var(--panel); border-top: 3px solid var(--accent); display: grid; gap: 20px; }
+.feature h2 { font: 900 clamp(2.6rem, 7vw, 5rem)/.9 var(--display); text-transform: uppercase; }
+.feature-text { max-width: 40em; font-size: 1.1rem; color: var(--soft); margin-bottom: 12px; }
+.feature figure { margin: 0; max-width: 100%; }
+.feature figure img { width: 100%; height: auto; }
+.gallery-title { font: 900 clamp(1.8rem, 4vw, 2.8rem)/.95 var(--display); text-transform: uppercase; margin: 0 0 24px; }
