@@ -104,6 +104,13 @@
         '<a href="#' + esc(next.slug) + '"><span>Next</span><b>' + esc(next.title) + '</b></a>' +
       '</nav>';
 
+    // Every image can be opened full size (see the lightbox below)
+    caseEl.querySelectorAll("img").forEach(function (img) {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "View full size: " + img.alt);
+    });
+
     // Very wide pieces (banners, carousels) get a full row so they stay legible
     caseEl.querySelectorAll(".gallery img").forEach(function (img) {
       function check() { if (img.naturalWidth / img.naturalHeight > 2.2) img.parentNode.classList.add("wide"); }
@@ -111,7 +118,58 @@
     });
   }
 
+  // Lightbox: any image on a case page opens full size, with arrows, keyboard and swipe to move between them
+  var box = document.createElement("dialog");
+  box.className = "lightbox";
+  box.setAttribute("aria-label", "Image viewer");
+  box.innerHTML =
+    '<button type="button" class="lb-close" aria-label="Close">&times;</button>' +
+    '<button type="button" class="lb-prev" aria-label="Previous image">&lsaquo;</button>' +
+    '<figure><img alt=""><figcaption></figcaption></figure>' +
+    '<button type="button" class="lb-next" aria-label="Next image">&rsaquo;</button>';
+  document.body.appendChild(box);
+  var lbImg = box.querySelector("img"), lbCap = box.querySelector("figcaption");
+  var lbList = [], lbAt = 0;
+  function lbShow(n) {
+    lbAt = (n + lbList.length) % lbList.length;
+    var src = lbList[lbAt];
+    lbImg.src = src.currentSrc || src.src;
+    lbImg.alt = src.alt;
+    lbCap.textContent = (lbAt + 1) + " / " + lbList.length;
+    box.classList.toggle("single", lbList.length < 2);
+  }
+  function lbOpen(img) {
+    lbList = Array.prototype.slice.call(caseEl.querySelectorAll("img"));
+    lbShow(lbList.indexOf(img));
+    if (box.showModal) box.showModal(); else box.setAttribute("open", "");
+    document.documentElement.style.overflow = "hidden";
+  }
+  box.addEventListener("close", function () { document.documentElement.style.overflow = ""; });
+  box.querySelector(".lb-close").addEventListener("click", function () { box.close(); });
+  box.querySelector(".lb-prev").addEventListener("click", function () { lbShow(lbAt - 1); });
+  box.querySelector(".lb-next").addEventListener("click", function () { lbShow(lbAt + 1); });
+  box.addEventListener("click", function (e) { if (e.target === box || e.target.tagName === "FIGURE") box.close(); });
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") lbShow(lbAt + 1);
+    if (e.key === "ArrowLeft") lbShow(lbAt - 1);
+  });
+  var touchX = null;
+  box.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+    if (Math.abs(dx) > 50) lbShow(lbAt + (dx < 0 ? 1 : -1));
+  });
+  caseEl.addEventListener("click", function (e) {
+    var img = e.target.closest("img");
+    if (img && caseEl.contains(img)) lbOpen(img);
+  });
+  caseEl.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.tagName === "IMG") { e.preventDefault(); lbOpen(e.target); }
+  });
+
   function route() {
+    if (box.open) box.close();
     var id = decodeURIComponent(location.hash.slice(1));
     var i = projects.findIndex(function (p) { return p.slug === id; });
     if (i >= 0) {
