@@ -9,6 +9,8 @@
   thumbPos    optional focus point for the tile crop, e.g. "50% 0%" for the top
   pairs       optional before/after comparisons, shown side by side on the case page:
               { label: "Instagram grid", before: "file.jpg", after: "file.jpg" }
+  layout      optional "pairs-wide": wide pieces run the full width, the rest sit two to a row
+  note        optional text card shown at the end of the gallery: { title: "...", text: "..." }
   study       optional long-form case study (see the MAX website entry): the original
               design with problem notes, a competitor research table, and the new
               design shown section by section with numbered notes on what changed and why
@@ -268,9 +270,15 @@ window.PROJECTS = [
     thumb: "hy-vee-02.jpg",
     thumbPos: "50% 20%",
     images: [
-      "hy-vee-01.jpg", "hy-vee-02.jpg", "hy-vee-03.png", "hy-vee-04.png", "hy-vee-05.png",
-      "hy-vee-06.jpg", "hy-vee-07.png", "hy-vee-08.png", "hy-vee-09.jpg"
-    ]
+      "hy-vee-01.jpg",
+      "hy-vee-03.png", "hy-vee-04.png", "hy-vee-05.png", "hy-vee-07.png", "hy-vee-08.png",
+      "hy-vee-02.jpg", "hy-vee-06.jpg", "hy-vee-09.jpg"
+    ],
+    layout: "pairs-wide",
+    note: {
+      title: "How I made this",
+      text: "Placeholder: a few lines on how this work came together, such as the shoot, the layout process and the press schedule. Josh to supply the copy."
+    }
   },
   {
     slug: "fxb-retail",

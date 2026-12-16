@@ -205,3 +205,10 @@ p { margin: 0; }
   .lb-prev, .lb-next { position: absolute; bottom: 8px; }
   .lb-prev { left: 16px; } .lb-next { right: 16px; }
 }
+
+/* Two-up gallery: wide pieces full width, square pieces two to a row, plus an optional text card */
+@media (min-width: 700px) { .gallery.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gallery.two { align-items: stretch; }
+.g-note { background: var(--panel); border-top: 3px solid var(--accent); padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 16px; min-width: 0; }
+.g-note h2 { font: 900 clamp(2rem, 4vw, 3.2rem)/.92 var(--display); text-transform: uppercase; }
+.g-note p { color: var(--soft); font-size: 1.05rem; max-width: 32em; }

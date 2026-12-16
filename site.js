@@ -68,7 +68,8 @@
     var next = projects[(i + 1) % projects.length];
     var rest = p.images.slice(1);
     var gallery = rest.length
-      ? rest.map(function (f) { return '<figure>' + art(p, f) + '</figure>'; }).join("")
+      ? rest.map(function (f) { return '<figure>' + art(p, f) + '</figure>'; }).join("") +
+        (p.note ? '<div class="g-note"><h2>' + esc(p.note.title) + '</h2><p>' + esc(p.note.text) + '</p></div>' : '')
       : [0, 1, 2, 3].map(function () { return '<figure>' + art(p) + '</figure>'; }).join("");
     var isDraft = /^Draft\./.test(p.result);
     var ratio = p.pairRatio ? ' style="--pr:' + esc(p.pairRatio) + '"' : '';
@@ -98,7 +99,7 @@
       '</div>' +
       (p.prototype ? '<p class="proto"><a class="btn" href="' + esc(p.prototype) + '" target="_blank" rel="noopener">Try the working prototype &rsaquo;</a></p>' : '') +
       (pairs ? '<div class="pairs">' + pairs + '</div>' : '') +
-      (p.study ? studyHtml(p) : (rest.length || !pairs ? '<div class="gallery">' + gallery + '</div>' : '')) +
+      (p.study ? studyHtml(p) : (rest.length || !pairs ? '<div class="gallery' + (p.layout === "pairs-wide" ? ' two' : '') + '">' + gallery + '</div>' : '')) +
       '<nav class="next" aria-label="More projects">' +
         '<a href="#' + esc(prev.slug) + '"><span>Previous</span><b>' + esc(prev.title) + '</b></a>' +
         '<a href="#' + esc(next.slug) + '"><span>Next</span><b>' + esc(next.title) + '</b></a>' +
@@ -113,7 +114,9 @@
 
     // Very wide pieces (banners, carousels) get a full row so they stay legible
     caseEl.querySelectorAll(".gallery img").forEach(function (img) {
-      function check() { if (img.naturalWidth / img.naturalHeight > 2.2) img.parentNode.classList.add("wide"); }
+      // In the two-up layout, anything clearly landscape (wider than 1.6:1) takes the full row
+      var limit = p.layout === "pairs-wide" ? 1.6 : 2.2;
+      function check() { if (img.naturalWidth / img.naturalHeight > limit) img.parentNode.classList.add("wide"); }
       if (img.complete) check(); else img.addEventListener("load", check);
     });
   }
