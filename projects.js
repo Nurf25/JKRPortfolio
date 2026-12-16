@@ -9,8 +9,96 @@
   thumbPos    optional focus point for the tile crop, e.g. "50% 0%" for the top
   pairs       optional before/after comparisons, shown side by side on the case page:
               { label: "Instagram grid", before: "file.jpg", after: "file.jpg" }
+  study       optional long-form case study (see the MAX website entry): the original
+              design with problem notes, a competitor research table, and the new
+              design shown section by section with numbered notes on what changed and why
 */
 window.PROJECTS = [
+  {
+    slug: "max-website",
+    title: "MAX Studio Website Redesign",
+    client: "MAX Fitness & Wellness",
+    year: "2026",
+    discipline: "Web & UX",
+    role: "Research, UX and design",
+    deliverables: ["Competitor audit", "Studio landing page concept", "Booking flow", "Working prototype"],
+    summary: "A research-led redesign of the MAX Marlboro, NJ studio page, rebuilt around one always-on offer: your first class is free.",
+    challenge: "The studio page led with a monthly promo that changed every month, while the free class sat behind a second, weaker button. Booking it sent visitors to a separate calendar site, and the studio's strongest selling point, a 10-week money-back guarantee, was buried near the bottom.",
+    approach: "I audited the nearest competing studios (Burn Boot Camp, Orangetheory and F45) to see how they get a first-timer through the door, then rebuilt the page around what worked: one permanent offer, proof of a real local studio up front, and booking that never leaves the page.",
+    result: "Draft. Concept, not yet live.",
+    thumb: "max-web-after-hero.jpg",
+    thumbPos: "0% 0%",
+    images: ["max-web-after-hero.jpg"],
+    prototype: "https://claude.ai/artifact/22fepT3YqfyS8TTQbt3f2P",
+    study: {
+      before: {
+        intro: "The live Marlboro page, captured December 2026. It looks polished, but a first-time visitor has to work to find the free class.",
+        shots: [
+          { img: "max-web-before-hero.jpg", notes: [
+            { title: "The headline offer changes every month", text: "The hero leads with a rotating promo. In early December it read \"Exclusive December Deals\" with no price or details; today it is a $99 first month." },
+            { title: "Two buttons, two different paths", text: "\"Claim offer\" opens a form, while \"Book your free class\" is the weaker black button with nothing explaining what the free class includes." }
+          ]},
+          { img: "max-web-before-contact.jpg", notes: [
+            { title: "No proof of a local studio up front", text: "Phone and address sit below the hero, with no Google rating, hours or map." }
+          ]},
+          { img: "max-web-before-booking.jpg", notes: [
+            { title: "Booking leaves the site", text: "The free-class button jumps to a separate, plain calendar site with a different look. That break in the experience is where trust drops mid-signup." }
+          ]},
+          { img: "max-web-before-guarantee.jpg", notes: [
+            { title: "The best selling point is buried", text: "MAX's 10-week money-back guarantee, stronger than anything nearby competitors offer, sits near the bottom of the page." }
+          ]}
+        ]
+      },
+      research: {
+        intro: "I looked at the three studios nearest to Marlboro and how each gets a first-timer through the door. Every one of them puts a permanent trial at the top of the page. MAX was the only one leading with a rotating deal.",
+        cols: ["Brand", "Lead offer", "Cost", "How you claim it", "Risk-reducer"],
+        rows: [
+          ["MAX (before)", "Monthly promo; free class as second button", "Free class", "Form pop-up, or a separate calendar site", "10-week money-back, low on the page"],
+          ["Burn Boot Camp", "1-Day Free Trial", "Free", "Same-page pop-up, 4 fields", "Childwatch and nutrition guidance included"],
+          ["Orangetheory", "First Class Free, plus a seasonal promo", "Free", "3-step form with a step counter", "30-day money-back on membership"],
+          ["F45", "14-Day Trial", "$29, card up front", "2-step checkout", "HSA/FSA eligibility banner"]
+        ],
+        takeaways: [
+          { title: "Make the offer permanent", text: "Orangetheory's two layers, an always-on free class plus a rotating promo, was the closest model for MAX." },
+          { title: "Keep what MAX already does better", text: "No free-trial competitor offers a guarantee as strong as MAX's, and MAX's per-studio pages beat Orangetheory's national-only page for local search." },
+          { title: "Avoid friction", text: "F45's card-up-front checkout adds a step a get-them-in-the-door goal doesn't need, so the new booking asks for no card." }
+        ]
+      },
+      after: {
+        intro: "The new page, section by section. Each number marks a change and the reason behind it.",
+        shots: [
+          { img: "max-web-after-hero.jpg", notes: [
+            { title: "One permanent offer as the headline", text: "\"Your first class is free\" every month, with what's included listed right under it. Every nearby competitor names its trial in the first line.", seen: "Burn Boot Camp, Orangetheory" },
+            { title: "The monthly deal moves to a thin top banner", text: "The seasonal hook stays, but no longer competes with the main button.", seen: "Orangetheory" },
+            { title: "A free-class button pinned in the nav", text: "The sticky nav carries the offer, so it is one tap away from anywhere on the page.", seen: "Burn Boot Camp, Orangetheory, F45" },
+            { title: "A location card on the hero", text: "Google rating, address, phone and hours prove this is a real, well-reviewed local studio before the page asks for anything.", seen: "Burn Boot Camp, Orangetheory" }
+          ]},
+          { img: "max-web-after-schedule.jpg", notes: [
+            { title: "What happens at your first class, in three steps", text: "Answers the \"what am I walking into\" fear before it stops a booking." },
+            { title: "A real weekly schedule with a button on every class", text: "Visitors pick an actual time slot instead of a vague \"book now\".", seen: "Burn Boot Camp" }
+          ]},
+          { img: "max-web-after-book-1.jpg", notes: [
+            { title: "Booking stays on the page", text: "A pop-up whose headline names the offer and lists what's included. The old form never said what was being claimed.", seen: "Burn Boot Camp, F45" }
+          ]},
+          { img: "max-web-after-book-2.jpg", notes: [
+            { title: "Three counted steps, no card", text: "A step counter shows how close the visitor is to done, and the class list matches the main page's look.", seen: "Orangetheory" }
+          ]},
+          { img: "max-web-after-proof.jpg", notes: [
+            { title: "The guarantee moves up, next to results in numbers", text: "MAX's money-back guarantee is its biggest advantage, so it now sits beside average results and real Google reviews.", seen: "Orangetheory" }
+          ]},
+          { img: "max-web-after-join.jpg", notes: [
+            { title: "Every membership starts with the free class", text: "Plan cards for comparing at a glance, each pointing back to the same first step.", seen: "Burn Boot Camp, F45" }
+          ]},
+          { img: "max-web-after-faq.jpg", notes: [
+            { title: "A first-visit FAQ", text: "\"What if I'm out of shape?\", \"What should I bring?\", \"When should I arrive?\": the questions that keep people from a first visit.", seen: "Burn Boot Camp" }
+          ]},
+          { img: "max-web-after-exit.jpg", notes: [
+            { title: "One last reminder before leaving", text: "An exit pop-up repeats the free class for visitors about to leave.", seen: "Orangetheory" }
+          ]}
+        ]
+      }
+    }
+  },
   {
     slug: "my-wellness-coach",
     title: "My Wellness Coach",

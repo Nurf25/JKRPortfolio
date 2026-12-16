@@ -32,6 +32,36 @@
       '<h3>' + esc(p.title) + '</h3><p class="client">' + esc(p.client) + '</p></a></li>';
   }).join("");
 
+  // Long-form case study: original design, competitor research, then the new design with numbered notes
+  function shotRows(p, shots, label) {
+    var n = 0;
+    return shots.map(function (sh) {
+      var notes = sh.notes.map(function (nt) {
+        n += 1;
+        return '<li><span class="num" aria-hidden="true">' + n + '</span><div><h4>' + esc(nt.title) + '</h4><p>' + esc(nt.text) + '</p>' +
+          (nt.seen ? '<p class="seen">Seen at: ' + esc(nt.seen) + '</p>' : '') + '</div></li>';
+      }).join("");
+      return '<div class="shot"><figure>' + art(p, sh.img, label + ': ' + sh.notes[0].title) + '</figure>' +
+        '<ol class="notes" start="' + (n - sh.notes.length + 1) + '">' + notes + '</ol></div>';
+    }).join("");
+  }
+  function studyHtml(p) {
+    var st = p.study, r = st.research;
+    var table = '<div class="table-wrap" tabindex="0"><table><thead><tr>' + r.cols.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join("") +
+      '</tr></thead><tbody>' + r.rows.map(function (row, k) {
+        return '<tr' + (k === 0 ? ' class="ours"' : '') + '>' + row.map(function (c, j) { return j ? '<td>' + esc(c) + '</td>' : '<th scope="row">' + esc(c) + '</th>'; }).join("") + '</tr>';
+      }).join("") + '</tbody></table></div>';
+    var takeaways = '<ul class="takeaways">' + r.takeaways.map(function (t) {
+      return '<li><h4>' + esc(t.title) + '</h4><p>' + esc(t.text) + '</p></li>';
+    }).join("") + '</ul>';
+    function head(no, title, intro) {
+      return '<header class="study-head"><p class="slug"><b>' + no + '</b> &middot; ' + title + '</p><h2>' + title + '</h2><p>' + esc(intro) + '</p></header>';
+    }
+    return '<section class="study">' + head("01", "The original page", st.before.intro) + shotRows(p, st.before.shots, "Original page") + '</section>' +
+      '<section class="study">' + head("02", "The research", r.intro) + table + takeaways + '</section>' +
+      '<section class="study">' + head("03", "The redesign", st.after.intro) + shotRows(p, st.after.shots, "Redesign") + '</section>';
+  }
+
   function renderCase(i) {
     var p = projects[i];
     var prev = projects[(i - 1 + projects.length) % projects.length];
@@ -66,8 +96,9 @@
         // Placeholder results ("Draft. ...") stay in projects.js but are not shown.
         (isDraft ? '' : '<div><h2>Result</h2><p>' + esc(p.result) + '</p></div>') +
       '</div>' +
+      (p.prototype ? '<p class="proto"><a class="btn" href="' + esc(p.prototype) + '" target="_blank" rel="noopener">Try the working prototype &rsaquo;</a></p>' : '') +
       (pairs ? '<div class="pairs">' + pairs + '</div>' : '') +
-      (rest.length || !pairs ? '<div class="gallery">' + gallery + '</div>' : '') +
+      (p.study ? studyHtml(p) : (rest.length || !pairs ? '<div class="gallery">' + gallery + '</div>' : '')) +
       '<nav class="next" aria-label="More projects">' +
         '<a href="#' + esc(prev.slug) + '"><span>Previous</span><b>' + esc(prev.title) + '</b></a>' +
         '<a href="#' + esc(next.slug) + '"><span>Next</span><b>' + esc(next.title) + '</b></a>' +
