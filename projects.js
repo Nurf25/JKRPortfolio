@@ -135,27 +135,6 @@ window.PROJECTS = [
     }
   },
   {
-    slug: "my-wellness-coach",
-    title: "My Wellness Coach",
-    client: "FIT Franchise Brands",
-    year: "2024",
-    discipline: "Identity & Launch",
-    role: "Designer, art director",
-    deliverables: ["Logo and icon system", "Program brochure", "Pricing sheets", "A-frame and window signage", "Social carousel", "Business cards"],
-    summary: "Brand identity and launch materials for My Wellness Coach, a premium one-on-one wellness and nutrition coaching membership offered in MAX and Farrell's studios.",
-    challenge: "Launch a new premium membership inside two existing franchise brands, with its own identity that still sits comfortably next to MAX and Farrell's.",
-    approach: "The company started with its own direction, MAX Wellness. I pitched an alternative, the my'wellness wordmark with a five-icon system for the program's pillars, and leadership chose it. I then carried it through a brochure, pricing sheets for each brand, in-studio signage, window banners and a social carousel.",
-    result: "Launched in 20 studios and signed up more than 200 members.",
-    thumb: "mwc-03.jpg",
-    thumbPos: "50% 35%",
-    images: [
-      "mwc-01.jpg", "mwc-05.jpg", "mwc-02.jpg", "mwc-03.jpg",
-      "mwc-04.jpg", "mwc-06.jpg", "mwc-07.jpg", "mwc-08.jpg",
-      "mwc-09.jpg", "mwc-10.jpg", "mwc-11.jpg", "mwc-12.jpg",
-      "mwc-13.jpg"
-    ]
-  },
-  {
     slug: "social-before-after",
     title: "Social Media Before & After",
     client: "FIT Franchise Brands",
@@ -179,6 +158,52 @@ window.PROJECTS = [
       { label: "Recruiting post: men wanted", before: "social-before-men.jpg", after: "social-after-07.jpg" },
       { label: "Proof post: 300,000 transformations", before: "social-before-300k.jpg", after: "social-after-04.jpg" },
       { label: "Urgency post: 7 spots left", before: "social-before-spots.jpg", after: "social-after-spots.jpg" }
+    ]
+  },
+  {
+    slug: "hy-vee",
+    title: "Hy-Vee Creative",
+    client: "Hy-Vee, via MITTERA",
+    year: "2019–2020",
+    discipline: "Grocery Retail",
+    role: "Senior designer, art director",
+    deliverables: ["Print publications", "Studio photography", "Layouts"],
+    summary: "Print and photography work for the Midwest grocery chain Hy-Vee.",
+    challenge: "Dense product content and fixed press dates for a large grocery client.",
+    approach: "Designed layouts and directed custom studio photography, carrying each piece through to print.",
+    result: "Draft. Add circulation or the number of pieces produced.",
+    thumb: "hy-vee-02.jpg",
+    thumbPos: "50% 20%",
+    images: [
+      "hy-vee-01.jpg",
+      "hy-vee-03.png", "hy-vee-04.png", "hy-vee-05.png", "hy-vee-07.png", "hy-vee-08.png",
+      "hy-vee-02.jpg", "hy-vee-06.jpg", "hy-vee-09.jpg"
+    ],
+    layout: "pairs-wide",
+    note: {
+      title: "How I made this",
+      text: "Placeholder: a few lines on how this work came together, such as the shoot, the layout process and the press schedule. Josh to supply the copy."
+    }
+  },
+  {
+    slug: "my-wellness-coach",
+    title: "My Wellness Coach",
+    client: "FIT Franchise Brands",
+    year: "2024",
+    discipline: "Identity & Launch",
+    role: "Designer, art director",
+    deliverables: ["Logo and icon system", "Program brochure", "Pricing sheets", "A-frame and window signage", "Social carousel", "Business cards"],
+    summary: "Brand identity and launch materials for My Wellness Coach, a premium one-on-one wellness and nutrition coaching membership offered in MAX and Farrell's studios.",
+    challenge: "Launch a new premium membership inside two existing franchise brands, with its own identity that still sits comfortably next to MAX and Farrell's.",
+    approach: "The company started with its own direction, MAX Wellness. I pitched an alternative, the my'wellness wordmark with a five-icon system for the program's pillars, and leadership chose it. I then carried it through a brochure, pricing sheets for each brand, in-studio signage, window banners and a social carousel.",
+    result: "Launched in 20 studios and signed up more than 200 members.",
+    thumb: "mwc-03.jpg",
+    thumbPos: "50% 35%",
+    images: [
+      "mwc-01.jpg", "mwc-05.jpg", "mwc-02.jpg", "mwc-03.jpg",
+      "mwc-04.jpg", "mwc-06.jpg", "mwc-07.jpg", "mwc-08.jpg",
+      "mwc-09.jpg", "mwc-10.jpg", "mwc-11.jpg", "mwc-12.jpg",
+      "mwc-13.jpg"
     ]
   },
   {
@@ -287,31 +312,6 @@ window.PROJECTS = [
     images: [
       "fxb-packaging-01.png", "fxb-packaging-02.png", "fxb-packaging-03.png"
     ]
-  },
-  {
-    slug: "hy-vee",
-    title: "Hy-Vee Creative",
-    client: "Hy-Vee, via MITTERA",
-    year: "2019–2020",
-    discipline: "Grocery Retail",
-    role: "Senior designer, art director",
-    deliverables: ["Print publications", "Studio photography", "Layouts"],
-    summary: "Print and photography work for the Midwest grocery chain Hy-Vee.",
-    challenge: "Dense product content and fixed press dates for a large grocery client.",
-    approach: "Designed layouts and directed custom studio photography, carrying each piece through to print.",
-    result: "Draft. Add circulation or the number of pieces produced.",
-    thumb: "hy-vee-02.jpg",
-    thumbPos: "50% 20%",
-    images: [
-      "hy-vee-01.jpg",
-      "hy-vee-03.png", "hy-vee-04.png", "hy-vee-05.png", "hy-vee-07.png", "hy-vee-08.png",
-      "hy-vee-02.jpg", "hy-vee-06.jpg", "hy-vee-09.jpg"
-    ],
-    layout: "pairs-wide",
-    note: {
-      title: "How I made this",
-      text: "Placeholder: a few lines on how this work came together, such as the shoot, the layout process and the press schedule. Josh to supply the copy."
-    }
   },
   {
     slug: "fxb-retail",
