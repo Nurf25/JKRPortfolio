@@ -106,6 +106,35 @@ window.PROJECTS = [
     }
   },
   {
+    slug: "hy-vee-seasons",
+    title: "Hy-Vee Seasons Magazine",
+    client: "Hy-Vee, via MITTERA",
+    year: "2019",
+    discipline: "Editorial",
+    role: "Designer",
+    deliverables: ["Magazine spreads", "Feature section design", "Recipe and food layouts"],
+    summary: "Spreads for the March 2019 issue of Seasons, Hy-Vee's monthly food, life and health magazine, including a March Madness basketball section I designed start to finish.",
+    challenge: "Seasons runs more than 100 pages an issue, mixing features, recipes, celebrity interviews and vendor ads on a fixed print schedule, and every section needs its own personality inside one magazine.",
+    approach: "I designed spreads across the issue and took full creative ownership of its basketball feature, building that section's look from the court, the ball and the tournament bracket.",
+    result: "Draft. Add circulation or the number of stores the issue reached.",
+    thumb: "seasons-hoops-02.jpg",
+    thumbPos: "60% 50%",
+    images: [
+      "seasons-cover.jpg",
+      "seasons-01.jpg", "seasons-02.jpg", "seasons-03.jpg", "seasons-04.jpg",
+      "seasons-05.jpg", "seasons-06.jpg", "seasons-07.jpg", "seasons-08.jpg",
+      "seasons-09.jpg", "seasons-10.jpg", "seasons-11.jpg", "seasons-12.jpg"
+    ],
+    layout: "two",
+    galleryTitle: "More from the issue",
+    feature: {
+      title: "Mad About Hoops",
+      kicker: "Full creative control",
+      text: "The issue's March Madness section was mine from first sketch to final file: the Mad About Hoops opener, Slam Dunk cookies, game-day party food and a Bracketology spread that turns the tournament bracket into a menu.",
+      images: ["seasons-hoops-01.jpg", "seasons-hoops-02.jpg", "seasons-hoops-03.jpg", "seasons-hoops-04.jpg", "seasons-hoops-05.jpg"]
+    }
+  },
+  {
     slug: "my-wellness-coach",
     title: "My Wellness Coach",
     client: "FIT Franchise Brands",
@@ -282,35 +311,6 @@ window.PROJECTS = [
     note: {
       title: "How I made this",
       text: "Placeholder: a few lines on how this work came together, such as the shoot, the layout process and the press schedule. Josh to supply the copy."
-    }
-  },
-  {
-    slug: "hy-vee-seasons",
-    title: "Hy-Vee Seasons Magazine",
-    client: "Hy-Vee, via MITTERA",
-    year: "2019",
-    discipline: "Editorial",
-    role: "Designer",
-    deliverables: ["Magazine spreads", "Feature section design", "Recipe and food layouts"],
-    summary: "Spreads for the March 2019 issue of Seasons, Hy-Vee's monthly food, life and health magazine, including a March Madness basketball section I designed start to finish.",
-    challenge: "Seasons runs more than 100 pages an issue, mixing features, recipes, celebrity interviews and vendor ads on a fixed print schedule, and every section needs its own personality inside one magazine.",
-    approach: "I designed spreads across the issue and took full creative ownership of its basketball feature, building that section's look from the court, the ball and the tournament bracket.",
-    result: "Draft. Add circulation or the number of stores the issue reached.",
-    thumb: "seasons-hoops-02.jpg",
-    thumbPos: "60% 50%",
-    images: [
-      "seasons-cover.jpg",
-      "seasons-01.jpg", "seasons-02.jpg", "seasons-03.jpg", "seasons-04.jpg",
-      "seasons-05.jpg", "seasons-06.jpg", "seasons-07.jpg", "seasons-08.jpg",
-      "seasons-09.jpg", "seasons-10.jpg", "seasons-11.jpg", "seasons-12.jpg"
-    ],
-    layout: "two",
-    galleryTitle: "More from the issue",
-    feature: {
-      title: "Mad About Hoops",
-      kicker: "Full creative control",
-      text: "The issue's March Madness section was mine from first sketch to final file: the Mad About Hoops opener, Slam Dunk cookies, game-day party food and a Bracketology spread that turns the tournament bracket into a menu.",
-      images: ["seasons-hoops-01.jpg", "seasons-hoops-02.jpg", "seasons-hoops-03.jpg", "seasons-hoops-04.jpg", "seasons-hoops-05.jpg"]
     }
   },
   {
